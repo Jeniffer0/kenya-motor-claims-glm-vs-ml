@@ -1,6 +1,6 @@
 """Extract and harmonise IRA motor statistics, 2022-2025.
 
-Outputs (in ../data):
+Outputs (in results/):
   insurer_year.csv  one row per insurer and year: vehicles insured, total claims,
                     total amount (KES), sum insured (KES), motor revenue-account
                     fields (KES thousands), raw name, classification
@@ -12,7 +12,8 @@ import openpyxl, re, warnings, sys
 import pandas as pd
 warnings.filterwarnings('ignore')
 D = ROOT + '/'
-FILES = {2022: 'a2022.xlsm', 2023: 'a2023.xlsx', 2024: 'a2024.xlsx', 2025: 'a2025.xlsx'}
+FILES = {2022: 'IRA_Kenya_Annual_Statistics_2022.xlsm', 2023: 'IRA_Kenya_Annual_Statistics_2023.xlsx',
+         2024: 'IRA_Kenya_Annual_Statistics_2024.xlsx', 2025: 'IRA_Kenya_Annual_Statistics_2025.xlsx'}
 # amount units of the claim-amount tables (multiplier to KES).
 # 2022 and 2023: shillings. 2024: thousands. 2025: provisionally thousands (see unit check).
 AMT_MULT = {2022: 1.0, 2023: 1.0, 2024: 1000.0, 2025: 1000.0}
@@ -65,7 +66,7 @@ def insurer_rows(ws, ncol):
     return out
 
 def extract(year):
-    wb = openpyxl.load_workbook(D + 'raw/' + FILES[year], read_only=True, data_only=True)
+    wb = openpyxl.load_workbook(D + 'data/' + FILES[year], read_only=True, data_only=True)
     y = str(year)
     sc = [s for s in find_sheet(wb, r'CLAIM NUMBERS UNDER MOTOR') ]
     sa = [s for s in find_sheet(wb, r'CLAIM AMOUNTS UNDER MOTOR') ]
@@ -115,6 +116,6 @@ if __name__ == '__main__':
     iy['not_in_claims_table'] = iy['not_in_claims_table'].astype(bool)
     for c in ['gdp', 'net_written', 'net_earned', 'incurred', 'commission', 'expenses', 'uw_result', 'outward_ri']:
         iy[c] = iy[[f'{c}_{k}' for k in ('private', 'commercial', 'psv')]].fillna(0).sum(axis=1)
-    import os; os.makedirs(D + 'data', exist_ok=True)
-    iy.to_csv(D + 'data/insurer_year_raw.csv', index=False); ct.to_csv(D + 'data/claim_type_raw.csv', index=False)
+    import os; os.makedirs(D + 'results', exist_ok=True)
+    iy.to_csv(D + 'results/insurer_year_raw.csv', index=False); ct.to_csv(D + 'results/claim_type_raw.csv', index=False)
     print(iy.groupby('year').agg(rows=('insurer', 'size'), in_claims=('not_in_claims_table', lambda s: (~s).sum())))
