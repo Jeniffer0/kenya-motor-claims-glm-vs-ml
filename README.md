@@ -21,12 +21,12 @@ kenya-motor-claims-glm-vs-ml/
 ├── extract.py                           step 1: extract the motor tables
 ├── classify.py                          step 2: screening rules (Table A1)
 ├── build_data.py                        step 3: modelling datasets and data versions
-├── unitcheck.py                         step 4: claim-amount unit check (Table D1)
+├── unitcheck.py                         step 4: claim-amount unit and basis checks (Tables D1, D9)
 ├── test_models.py                       step 5: checks of the exposure treatment
 ├── models.py                            model definitions
 ├── evaluate.py                          step 6: validation with nested model selection
 ├── metrics.py                           scoring and hypothesis tests
-├── sens.py                              step 7: scores and sensitivity summary (Table 10)
+├── sens.py                              step 7: scores and sensitivity summary (Table 11)
 ├── analysis.py                          step 8: overdispersion, coefficients, SHAP, loss ratios
 ├── figures.py                           step 9: Figures 2 to 8 and D1
 ├── fig1.py                              step 10: Figure 1
